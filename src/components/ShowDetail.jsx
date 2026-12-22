@@ -58,12 +58,22 @@ export default function ShowDetail({
   }
 
   return (
-    <div className="fixed inset-0 bg-[var(--navy)]/60 flex items-start justify-center overflow-y-auto z-50 p-4">
-      <div className="bg-white rounded-xl max-w-2xl w-full my-8 border border-[var(--pink-soft)]/75">
-        <div className="flex items-center justify-between p-4 border-b border-[var(--pink-soft)]/55">
+    <div className="fixed inset-0 bg-black/75 flex items-start justify-center overflow-y-auto z-50 p-4">
+      <div className="bg-[var(--surface)] rounded-xl max-w-2xl w-full my-8 overflow-hidden border border-[var(--line)]">
+        <div className="h-44 bg-[var(--surface-2)] relative">
+          {details?.backdrop_path && (
+            <img
+              src={`https://image.tmdb.org/t/p/w780${details.backdrop_path}`}
+              alt=""
+              className="w-full h-full object-cover"
+            />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface)] to-transparent" />
+        </div>
+        <div className="flex flex-wrap gap-3 items-center justify-between p-4 -mt-8 relative border-b border-[var(--line)]">
           <div>
-            <h2 className="text-lg font-semibold text-[var(--navy)]">{show.name}</h2>
-            <p className="text-xs text-[var(--navy)]/50">
+            <h2 className="text-2xl font-extrabold tracking-tight text-[var(--text)]">{show.name}</h2>
+            <p className="text-xs text-[var(--text)]/50">
               {countWatchedEpisodes(show)} {t.detail.watched}
               {show.rewatchCount > 1 && ` · ${show.rewatchCount}x`}
             </p>
@@ -75,20 +85,20 @@ export default function ShowDetail({
               className={`text-lg px-2 rounded-md border ${
                 show.isFavorite
                   ? 'text-[var(--pink)] border-[var(--pink)]'
-                  : 'text-[var(--navy)]/40 border-[var(--pink-soft)]/75'
+                  : 'text-[var(--text)]/40 border-[var(--line)]'
               }`}
             >
               {show.isFavorite ? '★' : '☆'}
             </button>
             <button
               onClick={() => onRemove(show.id)}
-              className="text-xs text-rose-500 hover:text-rose-600 px-3 py-1.5 rounded-md border border-rose-200"
+              className="text-xs text-rose-500 hover:text-rose-600 px-3 py-1.5 rounded-md border border-rose-500/40"
             >
               {t.detail.remove}
             </button>
             <button
               onClick={onClose}
-              className="text-[var(--navy)]/60 hover:text-[var(--navy)] px-3 py-1.5 rounded-md border border-[var(--pink-soft)]/75"
+              className="text-[var(--text)]/60 hover:text-[var(--text)] px-3 py-1.5 rounded-md border border-[var(--line)]"
             >
               {t.detail.close}
             </button>
@@ -100,13 +110,13 @@ export default function ShowDetail({
             <div className="flex gap-2 mb-4">
               <button
                 onClick={() => handleMarkAllWatched(1)}
-                className="flex-1 rounded-md bg-[var(--navy)] hover:bg-[var(--navy-soft)] text-white text-sm py-2 transition-colors"
+                className="flex-1 rounded-md bg-[var(--pink)] hover:brightness-110 text-white text-sm py-2 transition-colors"
               >
                 {t.detail.markAllWatched}
               </button>
               <button
                 onClick={() => handleMarkAllWatched(2)}
-                className="flex-1 rounded-md bg-[var(--pink)] hover:bg-[var(--pink)]/85 text-white text-sm py-2 transition-colors"
+                className="flex-1 rounded-md bg-[var(--surface-2)] hover:brightness-125 text-white text-sm py-2 transition-colors"
               >
                 {t.detail.markWatchedTwice}
               </button>
@@ -123,8 +133,8 @@ export default function ShowDetail({
                     onClick={() => setSeasonNumber(s.season_number)}
                     className={`px-3 py-1.5 rounded-md text-sm border transition-colors ${
                       seasonNumber === s.season_number
-                        ? 'bg-[var(--navy)] border-[var(--navy)] text-white'
-                        : 'border-[var(--pink-soft)]/75 text-[var(--navy)] hover:border-[var(--pink)]'
+                        ? 'bg-[var(--pink)] border-[var(--pink)] text-white'
+                        : 'border-[var(--line)] text-[var(--text)] hover:border-[var(--pink)]'
                     }`}
                   >
                     {s.name}
@@ -143,13 +153,13 @@ export default function ShowDetail({
                   !allWatched,
                 )
               }
-              className="mb-3 text-sm text-[var(--pink)] hover:text-[var(--navy)]"
+              className="mb-3 text-sm text-[var(--pink)] hover:text-[var(--text)]"
             >
               {allWatched ? t.detail.unmarkSeason : t.detail.markSeason}
             </button>
           )}
 
-          {loading && <p className="text-[var(--navy)]/50 text-sm">{t.detail.loading}</p>}
+          {loading && <p className="text-[var(--text)]/50 text-sm">{t.detail.loading}</p>}
 
           <div className="flex flex-col gap-2">
             {seasonData?.episodes?.map((ep) => {
@@ -159,8 +169,8 @@ export default function ShowDetail({
                   key={ep.id}
                   className={`flex gap-3 items-start p-2.5 rounded-lg border cursor-pointer transition-colors ${
                     watched
-                      ? 'border-[var(--pink)] bg-[var(--pink-soft)]/55'
-                      : 'border-[var(--pink-soft)]/55 hover:border-[var(--pink-soft)]'
+                      ? 'border-[var(--pink)] bg-[var(--pink)]/15'
+                      : 'border-[var(--line)] hover:border-[var(--line)]'
                   }`}
                 >
                   <input
@@ -170,10 +180,10 @@ export default function ShowDetail({
                     className="mt-1 accent-[var(--pink)]"
                   />
                   <div className="flex-1">
-                    <p className="text-sm font-medium text-[var(--navy)]">
+                    <p className="text-sm font-medium text-[var(--text)]">
                       {ep.episode_number}. {ep.name}
                     </p>
-                    <p className="text-xs text-[var(--navy)]/50 mt-0.5">{ep.air_date}</p>
+                    <p className="text-xs text-[var(--text)]/50 mt-0.5">{ep.air_date}</p>
                   </div>
                 </label>
               )

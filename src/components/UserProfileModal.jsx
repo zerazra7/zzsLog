@@ -46,20 +46,20 @@ export default function UserProfileModal({ profile, myId, profiles, myShows, onA
   }
 
   return (
-    <div className="fixed inset-0 bg-[var(--navy)]/60 flex items-start justify-center overflow-y-auto z-50 p-4">
-      <div className="bg-white rounded-xl max-w-2xl w-full my-8 border border-[var(--pink-soft)]/75">
-        <div className="flex items-center justify-between p-4 border-b border-[var(--pink-soft)]/55">
-          <h2 className="text-lg font-semibold text-[var(--navy)]">{displayName(profile)}</h2>
+    <div className="fixed inset-0 bg-black/75 flex items-start justify-center overflow-y-auto z-50 p-4">
+      <div className="bg-[var(--surface)] rounded-xl max-w-2xl w-full my-8 border border-[var(--line)]">
+        <div className="flex items-center justify-between p-4 border-b border-[var(--line)]">
+          <h2 className="text-lg font-semibold text-[var(--text)]">{displayName(profile)}</h2>
           <button
             onClick={onClose}
-            className="text-[var(--navy)]/60 hover:text-[var(--navy)] px-3 py-1.5 rounded-md border border-[var(--pink-soft)]/75"
+            className="text-[var(--text)]/60 hover:text-[var(--text)] px-3 py-1.5 rounded-md border border-[var(--line)]"
           >
             {t.detail.close}
           </button>
         </div>
 
         <div className="p-4">
-          {loading && <p className="text-[var(--navy)]/50 text-sm mb-4">{t.detail.loading}</p>}
+          {loading && <p className="text-[var(--text)]/50 text-sm mb-4">{t.detail.loading}</p>}
 
           <div className="grid grid-cols-3 gap-3 mb-6">
             <StatCard label={t.stats.showsLabel} value={list.length} />
@@ -76,7 +76,7 @@ export default function UserProfileModal({ profile, myId, profiles, myShows, onA
                     key={show.id}
                     onClick={() => setPreviewShow(show)}
                     title={show.name}
-                    className="group relative aspect-[2/3] rounded-md overflow-hidden bg-[var(--blue-pastel)]/30 border border-[var(--pink-soft)]/40"
+                    className="group relative aspect-[2/3] rounded-md overflow-hidden bg-[var(--surface-2)] border border-[var(--line)]"
                   >
                     {show.poster_path && (
                       <img
@@ -86,7 +86,7 @@ export default function UserProfileModal({ profile, myId, profiles, myShows, onA
                       />
                     )}
                     {alreadyAdded && (
-                      <span className="absolute bottom-0 inset-x-0 bg-[var(--navy)]/70 text-white text-[10px] text-center py-0.5">
+                      <span className="absolute bottom-0 inset-x-0 bg-black/70 text-white text-[10px] text-center py-0.5">
                         ✓
                       </span>
                     )}
@@ -96,15 +96,15 @@ export default function UserProfileModal({ profile, myId, profiles, myShows, onA
             </div>
           )}
 
-          <h3 className="text-sm font-semibold text-[var(--navy)]/60 mb-1">{t.people.wallTitle}</h3>
-          <p className="text-xs text-[var(--navy)]/40 mb-3">⚠️ {t.people.wallWarning}</p>
+          <h3 className="text-sm font-semibold text-[var(--text)]/60 mb-1">{t.people.wallTitle}</h3>
+          <p className="text-xs text-[var(--text)]/40 mb-3">⚠️ {t.people.wallWarning}</p>
 
           <form onSubmit={handleSend} className="flex gap-2 mb-4">
             <input
               value={text}
               onChange={(e) => setText(e.target.value)}
               placeholder={t.people.messagePlaceholder}
-              className="flex-1 rounded-lg bg-white border border-[var(--pink-soft)]/75 px-3 py-2 text-sm text-[var(--navy)] placeholder-[var(--pink-soft)] focus:outline-none focus:border-[var(--pink)]"
+              className="flex-1 rounded-lg bg-[var(--surface)] border border-[var(--line)] px-3 py-2 text-sm text-[var(--text)] placeholder-[var(--text)]/35 focus:outline-none focus:border-[var(--pink)]"
             />
             <button
               type="submit"
@@ -118,14 +118,14 @@ export default function UserProfileModal({ profile, myId, profiles, myShows, onA
             {messages.map((m) => (
               <div
                 key={m.id}
-                className="bg-[var(--pink-soft)]/10 border border-[var(--pink-soft)]/40 rounded-lg px-3 py-2"
+                className="bg-[var(--pink-soft)]/10 border border-[var(--line)] rounded-lg px-3 py-2"
               >
-                <p className="text-[10px] text-[var(--navy)]/40 mb-0.5">{authorLabel(m.author_id)}</p>
-                <p className="text-sm text-[var(--navy)]">{m.text}</p>
+                <p className="text-[10px] text-[var(--text)]/40 mb-0.5">{authorLabel(m.author_id)}</p>
+                <p className="text-sm text-[var(--text)]">{m.text}</p>
               </div>
             ))}
             {messages.length === 0 && (
-              <p className="text-[var(--navy)]/40 text-sm">{t.people.noMessages}</p>
+              <p className="text-[var(--text)]/40 text-sm">{t.people.noMessages}</p>
             )}
           </div>
         </div>
@@ -148,9 +148,9 @@ export default function UserProfileModal({ profile, myId, profiles, myShows, onA
 
 function StatCard({ label, value }) {
   return (
-    <div className="bg-white border border-[var(--pink-soft)]/55 rounded-lg p-3 text-center">
-      <p className="text-xl font-semibold text-[var(--navy)]">{value}</p>
-      <p className="text-xs text-[var(--navy)]/50 mt-1">{label}</p>
+    <div className="bg-[var(--surface)] border border-[var(--line)] rounded-lg p-3 text-center">
+      <p className="text-xl font-semibold text-[var(--text)]">{value}</p>
+      <p className="text-xs text-[var(--text)]/50 mt-1">{label}</p>
     </div>
   )
 }

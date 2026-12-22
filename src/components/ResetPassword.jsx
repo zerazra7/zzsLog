@@ -27,20 +27,20 @@ export default function ResetPassword({ onDone }) {
   }
 
   return (
-    <div className="min-h-svh flex items-center justify-center bg-[var(--cream)] px-4">
-      <div className="w-full max-w-sm bg-white border border-[var(--pink-soft)]/65 rounded-xl p-6">
+    <div className="min-h-svh flex items-center justify-center bg-[var(--bg)] px-4">
+      <div className="w-full max-w-sm bg-[var(--surface)] border border-[var(--line)] rounded-xl p-6">
         <div className="flex justify-end mb-2">
           <LanguageToggle />
         </div>
-        <h1 className="text-xl font-semibold text-[var(--navy)] text-center mb-1">{t.appName}</h1>
-        <p className="text-sm text-[var(--navy)]/50 text-center mb-6">{t.reset.title}</p>
+        <h1 className="text-xl font-semibold text-[var(--text)] text-center mb-1">{t.appName}</h1>
+        <p className="text-sm text-[var(--text)]/50 text-center mb-6">{t.reset.title}</p>
 
         {done ? (
           <div className="flex flex-col gap-4">
             <p className="text-sm text-[var(--pink)] text-center">{t.reset.done}</p>
             <button
               onClick={onDone}
-              className="rounded-lg bg-[var(--navy)] hover:bg-[var(--navy-soft)] text-white py-2.5 font-medium transition-colors"
+              className="rounded-lg bg-[var(--pink)] hover:brightness-110 text-white py-2.5 font-medium transition-colors"
             >
               {t.reset.continue}
             </button>
@@ -58,7 +58,7 @@ export default function ResetPassword({ onDone }) {
             <button
               type="submit"
               disabled={loading}
-              className="rounded-lg bg-[var(--navy)] hover:bg-[var(--navy-soft)] disabled:opacity-60 text-white py-2.5 font-medium transition-colors"
+              className="rounded-lg bg-[var(--pink)] hover:brightness-110 disabled:opacity-60 text-white py-2.5 font-medium transition-colors"
             >
               {loading ? t.auth.wait : t.reset.update}
             </button>

@@ -1,7 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
+  --bg: #0d111d;
+  --surface: #171d2e;
+  --surface-2: #232b42;
+  --text: #eef1f8;
+  --line: rgba(255, 255, 255, 0.08);
   --navy: #1b2a4a;
   --navy-soft: #4e7cb2;
   --blue-pastel: #94c2da;
@@ -18,8 +23,8 @@
 body {
   margin: 0;
   font-family: system-ui, "Segoe UI", Roboto, sans-serif;
-  background: var(--cream);
-  color: var(--navy);
+  background: var(--bg);
+  color: var(--text);
 }
 
 #root {
@@ -31,6 +36,6 @@ body {
   height: 8px;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--pink-soft);
+  background: var(--surface-2);
   border-radius: 4px;
 }

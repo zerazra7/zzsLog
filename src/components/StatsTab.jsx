@@ -25,18 +25,18 @@ export default function StatsTab({ shows }) {
         <StatCard label={t.stats.hoursLabel} value={formatHours(totalMinutes)} />
       </div>
 
-      <h3 className="text-sm font-semibold text-[var(--navy)]/60 mb-3">{t.stats.topWatched}</h3>
+      <h3 className="text-sm font-semibold text-[var(--text)]/60 mb-3">{t.stats.topWatched}</h3>
       <div className="flex flex-col gap-2">
         {topShows.length === 0 && (
-          <p className="text-[var(--navy)]/40 text-sm">{t.stats.noData}</p>
+          <p className="text-[var(--text)]/40 text-sm">{t.stats.noData}</p>
         )}
         {topShows.map((show) => (
           <div
             key={show.id}
-            className="flex items-center justify-between bg-white border border-[var(--pink-soft)]/55 rounded-lg px-4 py-3"
+            className="flex items-center justify-between bg-[var(--surface)] border border-[var(--line)] rounded-lg px-4 py-3"
           >
-            <span className="text-sm font-medium text-[var(--navy)]">{show.name}</span>
-            <span className="text-xs text-[var(--navy)]/50">
+            <span className="text-sm font-medium text-[var(--text)]">{show.name}</span>
+            <span className="text-xs text-[var(--text)]/50">
               {countWatchedEpisodes(show)} {t.stats.episodes}
             </span>
           </div>
@@ -48,9 +48,9 @@ export default function StatsTab({ shows }) {
 
 function StatCard({ label, value }) {
   return (
-    <div className="bg-white border border-[var(--pink-soft)]/55 rounded-lg p-4 text-center">
-      <p className="text-2xl font-semibold text-[var(--navy)]">{value}</p>
-      <p className="text-xs text-[var(--navy)]/50 mt-1">{label}</p>
+    <div className="bg-[var(--surface)] border border-[var(--line)] rounded-lg p-4 text-center">
+      <p className="text-2xl font-semibold text-[var(--text)]">{value}</p>
+      <p className="text-xs text-[var(--text)]/50 mt-1">{label}</p>
     </div>
   )
 }

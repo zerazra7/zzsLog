@@ -49,13 +49,13 @@ export default function Auth() {
   }
 
   return (
-    <div className="min-h-svh flex items-center justify-center bg-[var(--cream)] px-4">
-      <div className="w-full max-w-sm bg-white border border-[var(--pink-soft)]/65 rounded-xl p-6">
+    <div className="min-h-svh flex items-center justify-center bg-[var(--bg)] px-4">
+      <div className="w-full max-w-sm bg-[var(--surface)] border border-[var(--line)] rounded-xl p-6">
         <div className="flex justify-end mb-2">
           <LanguageToggle />
         </div>
-        <h1 className="text-xl font-semibold text-[var(--navy)] text-center mb-1">{t.appName}</h1>
-        <p className="text-sm text-[var(--navy)]/50 text-center mb-6">{titles[mode]}</p>
+        <h1 className="text-xl font-semibold text-[var(--text)] text-center mb-1">{t.appName}</h1>
+        <p className="text-sm text-[var(--text)]/50 text-center mb-6">{titles[mode]}</p>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-3">
           <input
@@ -64,7 +64,7 @@ export default function Auth() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder={t.auth.email}
-            className="rounded-lg bg-white border border-[var(--pink-soft)]/75 px-4 py-2.5 text-[var(--navy)] placeholder-[var(--pink-soft)] focus:outline-none focus:border-[var(--pink)]"
+            className="rounded-lg bg-[var(--surface)] border border-[var(--line)] px-4 py-2.5 text-[var(--text)] placeholder-[var(--text)]/35 focus:outline-none focus:border-[var(--pink)]"
           />
           {mode !== 'forgot' && (
             <PasswordInput
@@ -80,7 +80,7 @@ export default function Auth() {
           <button
             type="submit"
             disabled={loading}
-            className="rounded-lg bg-[var(--navy)] hover:bg-[var(--navy-soft)] disabled:opacity-60 text-white py-2.5 font-medium transition-colors"
+            className="rounded-lg bg-[var(--pink)] hover:brightness-110 disabled:opacity-60 text-white py-2.5 font-medium transition-colors"
           >
             {loading
               ? t.auth.wait
@@ -99,7 +99,7 @@ export default function Auth() {
               setError(null)
               setMessage(null)
             }}
-            className="mt-4 text-sm text-[var(--navy)]/60 hover:text-[var(--navy)] w-full text-center"
+            className="mt-4 text-sm text-[var(--text)]/60 hover:text-[var(--text)] w-full text-center"
           >
             {t.auth.forgotLink}
           </button>
@@ -111,7 +111,7 @@ export default function Auth() {
             setError(null)
             setMessage(null)
           }}
-          className="mt-2 text-sm text-[var(--pink)] hover:text-[var(--navy)] w-full text-center"
+          className="mt-2 text-sm text-[var(--pink)] hover:text-[var(--text)] w-full text-center"
         >
           {mode === 'signup' ? t.auth.toSignIn : t.auth.toSignUp}
         </button>

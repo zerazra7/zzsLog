@@ -31,28 +31,25 @@ export default function SearchTab({ shows, onAdd }) {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t.search.placeholder}
-          className="flex-1 rounded-lg bg-white border border-[var(--pink-soft)]/75 px-4 py-2.5 text-[var(--navy)] placeholder-[var(--pink-soft)] focus:outline-none focus:border-[var(--pink)]"
+          className="flex-1 rounded-lg bg-[var(--surface)] border border-[var(--line)] px-4 py-2.5 text-[var(--text)] placeholder-[var(--text)]/35 focus:outline-none focus:border-[var(--pink)]"
         />
         <button
           type="submit"
-          className="rounded-lg bg-[var(--navy)] hover:bg-[var(--navy-soft)] text-white px-5 py-2.5 font-medium transition-colors"
+          className="rounded-lg bg-[var(--pink)] hover:brightness-110 text-white px-5 py-2.5 font-medium transition-colors"
         >
           {t.search.button}
         </button>
       </form>
 
-      {loading && <p className="text-[var(--navy)]/60 text-center">{t.search.searching}</p>}
+      {loading && <p className="text-[var(--text)]/60 text-center">{t.search.searching}</p>}
       {error && <p className="text-rose-500 text-center">{error}</p>}
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+      <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
         {results.map((show) => {
           const alreadyAdded = Boolean(shows[show.id])
           return (
-            <div
-              key={show.id}
-              className="bg-white rounded-lg overflow-hidden flex flex-col border border-[var(--pink-soft)]/55"
-            >
-              <div className="aspect-[2/3] bg-[var(--blue-pastel)]/30">
+            <div key={show.id} className="min-w-0">
+              <div className="relative aspect-[2/3] rounded-lg overflow-hidden bg-[var(--surface-2)] ring-1 ring-[var(--line)]">
                 {show.poster_path && (
                   <img
                     src={IMG_BASE + show.poster_path}
@@ -60,20 +57,20 @@ export default function SearchTab({ shows, onAdd }) {
                     className="w-full h-full object-cover"
                   />
                 )}
-              </div>
-              <div className="p-3 flex flex-col gap-2 flex-1">
-                <p className="font-medium text-sm leading-tight text-[var(--navy)]">{show.name}</p>
-                <p className="text-xs text-[var(--navy)]/50">
-                  {show.first_air_date?.slice(0, 4) || '—'}
-                </p>
                 <button
                   onClick={() => onAdd(show)}
                   disabled={alreadyAdded}
-                  className="mt-auto rounded-md bg-[var(--pink)] hover:bg-[var(--pink)]/85 disabled:bg-[var(--pink-soft)]/65 disabled:text-[var(--navy)]/50 text-white text-sm py-1.5 transition-colors"
+                  aria-label={alreadyAdded ? t.search.inList : t.search.add}
+                  title={alreadyAdded ? t.search.inList : t.search.add}
+                  className="absolute bottom-1.5 right-1.5 w-9 h-9 rounded-full bg-[var(--pink)] disabled:bg-black/70 text-white text-xl leading-none shadow-lg flex items-center justify-center"
                 >
-                  {alreadyAdded ? t.search.inList : t.search.add}
+                  {alreadyAdded ? '✓' : '+'}
                 </button>
               </div>
+              <p className="mt-1.5 text-xs font-medium text-[var(--text)] truncate">{show.name}</p>
+              <p className="text-[11px] text-[var(--text)]/45">
+                {show.first_air_date?.slice(0, 4) || '—'}
+              </p>
             </div>
           )
         })}

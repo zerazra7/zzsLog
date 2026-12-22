@@ -21,13 +21,13 @@ export default function PeopleTab({ myId, myShows, onAdd }) {
           <button
             key={p.id}
             onClick={() => setSelected(p)}
-            className="text-left bg-white border border-[var(--pink-soft)]/55 rounded-lg px-4 py-3 hover:ring-2 hover:ring-[var(--pink)] transition-all"
+            className="text-left bg-[var(--surface)] border border-[var(--line)] rounded-lg px-4 py-3 hover:ring-2 hover:ring-[var(--pink)] transition-all"
           >
-            <p className="text-sm font-medium text-[var(--navy)]">{displayName(p)}</p>
+            <p className="text-sm font-medium text-[var(--text)]">{displayName(p)}</p>
           </button>
         ))}
         {others.length === 0 && (
-          <p className="text-[var(--navy)]/50 text-sm text-center py-8">{t.people.empty}</p>
+          <p className="text-[var(--text)]/50 text-sm text-center py-8">{t.people.empty}</p>
         )}
       </div>
 

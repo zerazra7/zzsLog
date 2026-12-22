@@ -4,12 +4,12 @@ export default function LanguageToggle({ className = '' }) {
   const { lang, setLang } = useLanguage()
 
   return (
-    <div className={`inline-flex rounded-md border border-[var(--pink-soft)]/75 overflow-hidden ${className}`}>
+    <div className={`inline-flex rounded-md border border-[var(--line)] overflow-hidden ${className}`}>
       <button
         type="button"
         onClick={() => setLang('tr')}
         className={`px-2.5 py-1 text-xs font-medium transition-colors ${
-          lang === 'tr' ? 'bg-[var(--navy)] text-white' : 'text-[var(--navy)] hover:bg-[var(--pink-soft)]/15'
+          lang === 'tr' ? 'bg-[var(--pink)] text-white' : 'text-[var(--text)] hover:bg-[var(--pink-soft)]/15'
         }`}
       >
         TR
@@ -18,7 +18,7 @@ export default function LanguageToggle({ className = '' }) {
         type="button"
         onClick={() => setLang('en')}
         className={`px-2.5 py-1 text-xs font-medium transition-colors ${
-          lang === 'en' ? 'bg-[var(--navy)] text-white' : 'text-[var(--navy)] hover:bg-[var(--pink-soft)]/15'
+          lang === 'en' ? 'bg-[var(--pink)] text-white' : 'text-[var(--text)] hover:bg-[var(--pink-soft)]/15'
         }`}
       >
         EN
